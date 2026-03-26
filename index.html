@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scimitar Consulting — Precision Technology & Product Strategy</title>
+    <meta name="description" content="Scimitar Consulting delivers precision technology infrastructure, cloud architecture, DevOps, and product strategy for businesses ready to scale.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300;1,9..40,400&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #0a0a0a;
+            --dark: #111111;
+            --dark-elevated: #1a1a1a;
+            --gold: #c8a24e;
+            --gold-light: #dbb963;
+            --gold-dim: rgba(200, 162, 78, 0.15);
+            --text: #e8e4dd;
+            --text-muted: #8a857d;
+            --text-dim: #5a5650;
+            --white: #f5f2ed;
+            --serif: 'Instrument Serif', Georgia, serif;
+            --sans: 'DM Sans', system-ui, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background: var(--black);
+            color: var(--text);
+        }
+
+        body {
+            font-family: var(--sans);
+            font-weight: 300;
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::selection {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        /* ===== NOISE TEXTURE OVERLAY ===== */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.025;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            background-repeat: repeat;
+            background-size: 256px 256px;
+        }
+
+        /* ===== NAVIGATION ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.4s, backdrop-filter 0.4s;
+        }
+
+        nav.scrolled {
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .nav-logo {
+            font-family: var(--serif);
+            font-size: 1.4rem;
+            color: var(--white);
+            text-decoration: none;
+            letter-spacing: 0.02em;
+        }
+
+        .nav-logo span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 400;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .nav-mobile-toggle span {
+            display: block;
+            width: 24px;
+            height: 1.5px;
+            background: var(--text);
+            margin: 6px 0;
+            transition: transform 0.3s, opacity 0.3s;
+        }
+
+        .nav-mobile-toggle.open span:nth-child(1) {
+            transform: translateY(7.5px) rotate(45deg);
+        }
+
+        .nav-mobile-toggle.open span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .nav-mobile-toggle.open span:nth-child(3) {
+            transform: translateY(-7.5px) rotate(-45deg);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 8rem 3rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            right: -10%;
+            width: 70%;
+            height: 140%;
+            background: linear-gradient(135deg, transparent 0%, rgba(200, 162, 78, 0.03) 50%, transparent 100%);
+            transform: skewX(-15deg);
+            pointer-events: none;
+        }
+
+        .hero-blade {
+            position: absolute;
+            top: 0;
+            right: 15%;
+            width: 1px;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, var(--gold-dim), transparent);
+            transform: skewX(-20deg);
+            pointer-events: none;
+        }
+
+        .hero-blade:nth-child(2) {
+            right: 25%;
+            opacity: 0.5;
+        }
+
+        .hero-overline {
+            font-size: 0.8rem;
+            font-weight: 400;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 0.8s ease forwards 0.3s;
+        }
+
+        .hero h1 {
+            font-family: var(--serif);
+            font-weight: 400;
+            font-size: clamp(3.2rem, 8vw, 7.5rem);
+            line-height: 1.05;
+            color: var(--white);
+            max-width: 900px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s ease forwards 0.5s;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .hero-sub {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 520px;
+            margin-top: 2.5rem;
+            line-height: 1.7;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 0.8s ease forwards 0.8s;
+        }
+
+        .hero-cta {
+            margin-top: 3.5rem;
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 0.8s ease forwards 1s;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 2.25rem;
+            background: var(--gold);
+            color: var(--black);
+            text-decoration: none;
+            font-family: var(--sans);
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::after {
+            content: '→';
+            transition: transform 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: var(--gold-light);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary:hover::after {
+            transform: translateX(4px);
+        }
+
+        .btn-ghost {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 400;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--text-dim);
+            transition: color 0.3s, border-color 0.3s;
+        }
+
+        .btn-ghost:hover {
+            color: var(--gold);
+            border-color: var(--gold);
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 3rem;
+            left: 3rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: var(--text-dim);
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            opacity: 0;
+            animation: fadeIn 1s ease forwards 1.5s;
+        }
+
+        .scroll-line {
+            width: 40px;
+            height: 1px;
+            background: var(--text-dim);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scroll-line::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: var(--gold);
+            animation: scrollPulse 2s ease infinite;
+        }
+
+        /* ===== SECTION SHARED ===== */
+        section {
+            padding: 8rem 3rem;
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            font-weight: 400;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .section-heading {
+            font-family: var(--serif);
+            font-weight: 400;
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            line-height: 1.15;
+            color: var(--white);
+            max-width: 700px;
+        }
+
+        .section-heading em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .divider {
+            width: 60px;
+            height: 1px;
+            background: var(--gold);
+            margin: 3rem 0;
+            opacity: 0.5;
+        }
+
+        /* ===== CAPABILITIES ===== */
+        .capabilities {
+            background: var(--dark);
+            position: relative;
+        }
+
+        .capabilities::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 1px;
+            background: linear-gradient(to right, var(--gold-dim), transparent 60%);
+        }
+
+        .cap-intro {
+            max-width: 600px;
+            margin-bottom: 5rem;
+        }
+
+        .cap-intro p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-top: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .cap-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1px;
+            background: var(--text-dim);
+            border: 1px solid var(--text-dim);
+            opacity: 0.15;
+        }
+
+        .cap-grid.visible {
+            opacity: 1;
+            transition: opacity 0.8s ease;
+        }
+
+        .cap-card {
+            background: var(--dark);
+            padding: 3rem;
+            position: relative;
+            transition: background 0.4s;
+        }
+
+        .cap-card:hover {
+            background: var(--dark-elevated);
+        }
+
+        .cap-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.6s ease;
+        }
+
+        .cap-card:hover::before {
+            width: 100%;
+        }
+
+        .cap-number {
+            font-family: var(--serif);
+            font-size: 3rem;
+            color: var(--text-dim);
+            margin-bottom: 1.5rem;
+            line-height: 1;
+            transition: color 0.4s;
+        }
+
+        .cap-card:hover .cap-number {
+            color: var(--gold-dim);
+        }
+
+        .cap-card h3 {
+            font-family: var(--serif);
+            font-weight: 400;
+            font-size: 1.6rem;
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .cap-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .cap-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .cap-tag {
+            font-size: 0.7rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            padding: 0.35rem 0.75rem;
+            border: 1px solid rgba(90, 86, 80, 0.3);
+            transition: color 0.3s, border-color 0.3s;
+        }
+
+        .cap-card:hover .cap-tag {
+            color: var(--text-muted);
+            border-color: rgba(90, 86, 80, 0.5);
+        }
+
+        /* ===== APPROACH ===== */
+        .approach {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .approach::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1px;
+            height: 60%;
+            background: linear-gradient(to bottom, transparent, var(--gold-dim));
+        }
+
+        .approach-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            margin-top: 4rem;
+            align-items: start;
+        }
+
+        .approach-text p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .approach-text p:first-child {
+            font-size: 1.2rem;
+            color: var(--text);
+        }
+
+        .approach-metrics {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            padding-top: 1rem;
+        }
+
+        .metric {
+            position: relative;
+        }
+
+        .metric::before {
+            content: '';
+            position: absolute;
+            top: -1rem;
+            left: 0;
+            width: 20px;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        .metric-value {
+            font-family: var(--serif);
+            font-size: 2.8rem;
+            color: var(--white);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            letter-spacing: 0.05em;
+            line-height: 1.5;
+        }
+
+        /* ===== PROCESS ===== */
+        .process {
+            background: var(--dark);
+            position: relative;
+        }
+
+        .process::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 1px;
+            background: linear-gradient(to right, transparent 20%, var(--gold-dim), transparent 80%);
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .process-step {
+            position: relative;
+            padding-top: 2rem;
+        }
+
+        .process-step::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: var(--text-dim);
+        }
+
+        .process-step::after {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: 0;
+            width: 7px;
+            height: 7px;
+            background: var(--gold);
+            border-radius: 50%;
+        }
+
+        .process-num {
+            font-family: var(--serif);
+            font-size: 0.85rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .process-step h3 {
+            font-family: var(--serif);
+            font-weight: 400;
+            font-size: 1.3rem;
+            color: var(--white);
+            margin-bottom: 0.75rem;
+        }
+
+        .process-step p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        /* ===== CONTACT ===== */
+        .contact {
+            position: relative;
+            min-height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .contact-inner {
+            max-width: 700px;
+        }
+
+        .contact-heading {
+            font-family: var(--serif);
+            font-weight: 400;
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            line-height: 1.1;
+            color: var(--white);
+            margin-bottom: 2rem;
+        }
+
+        .contact-heading em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .contact p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 3rem;
+            max-width: 500px;
+        }
+
+        .contact-email {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            font-family: var(--serif);
+            font-size: clamp(1.3rem, 2.5vw, 2rem);
+            color: var(--gold);
+            text-decoration: none;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--gold-dim);
+            transition: border-color 0.3s;
+        }
+
+        .contact-email:hover {
+            border-color: var(--gold);
+        }
+
+        .contact-blade {
+            position: absolute;
+            top: 10%;
+            right: 10%;
+            width: 200px;
+            height: 200px;
+            border: 1px solid var(--gold-dim);
+            transform: rotate(45deg);
+            opacity: 0.3;
+        }
+
+        .contact-blade::after {
+            content: '';
+            position: absolute;
+            top: 20px; left: 20px;
+            right: 20px; bottom: 20px;
+            border: 1px solid var(--gold-dim);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            padding: 3rem;
+            border-top: 1px solid rgba(90, 86, 80, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-left {
+            font-size: 0.8rem;
+            color: var(--text-dim);
+        }
+
+        .footer-right {
+            font-family: var(--serif);
+            font-size: 1rem;
+            color: var(--text-dim);
+            font-style: italic;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        @keyframes scrollPulse {
+            0% { left: -100%; }
+            50% { left: 100%; }
+            100% { left: 100%; }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== MOBILE ===== */
+        @media (max-width: 1024px) {
+            .process-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .approach-content {
+                gap: 4rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 1.25rem 1.5rem;
+            }
+
+            .nav-links {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100vh;
+                background: var(--black);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 2rem;
+                z-index: 999;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-links a {
+                font-size: 1.2rem;
+            }
+
+            .nav-mobile-toggle {
+                display: block;
+                z-index: 1001;
+            }
+
+            section {
+                padding: 5rem 1.5rem;
+            }
+
+            .hero {
+                padding: 7rem 1.5rem 3rem;
+            }
+
+            .cap-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cap-card {
+                padding: 2rem;
+            }
+
+            .approach-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .process-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+
+            .hero-scroll {
+                display: none;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .contact-blade {
+                width: 120px;
+                height: 120px;
+                right: 5%;
+                top: 5%;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#" class="nav-logo">Scimitar<span>.</span></a>
+        <ul class="nav-links">
+            <li><a href="#capabilities">Capabilities</a></li>
+            <li><a href="#approach">Approach</a></li>
+            <li><a href="#process">Process</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="nav-mobile-toggle" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-blade"></div>
+        <div class="hero-blade"></div>
+        <p class="hero-overline">Technology & Product Consulting</p>
+        <h1>We build the systems that <em>scale</em> your business</h1>
+        <p class="hero-sub">Scimitar Consulting delivers precision infrastructure, cloud architecture, and product strategy for companies ready to move decisively.</p>
+        <div class="hero-cta">
+            <a href="#contact" class="btn-primary">Start a Conversation</a>
+            <a href="#capabilities" class="btn-ghost">Our Capabilities</a>
+        </div>
+        <div class="hero-scroll">
+            <div class="scroll-line"></div>
+            Scroll
+        </div>
+    </section>
+
+    <!-- Capabilities -->
+    <section class="capabilities" id="capabilities">
+        <div class="cap-intro reveal">
+            <p class="section-label">What We Do</p>
+            <h2 class="section-heading">Two disciplines,<br>one <em>sharp</em> team</h2>
+            <p>We operate at the intersection of engineering and product — building infrastructure that performs and strategies that compound.</p>
+        </div>
+
+        <div class="cap-grid reveal">
+            <div class="cap-card">
+                <div class="cap-number">01</div>
+                <h3>Cloud & Infrastructure</h3>
+                <p>Architecture and migration of production environments — from on-premise to cloud-native. We design systems built for reliability at scale.</p>
+                <div class="cap-tags">
+                    <span class="cap-tag">AWS</span>
+                    <span class="cap-tag">Cloud Migration</span>
+                    <span class="cap-tag">Infrastructure</span>
+                    <span class="cap-tag">Networking</span>
+                </div>
+            </div>
+            <div class="cap-card">
+                <div class="cap-number">02</div>
+                <h3>DevOps & Delivery</h3>
+                <p>Automated pipelines, continuous delivery, and operational excellence. We build the machinery that lets your team ship with confidence.</p>
+                <div class="cap-tags">
+                    <span class="cap-tag">CI/CD</span>
+                    <span class="cap-tag">DevOps</span>
+                    <span class="cap-tag">Load Balancing</span>
+                    <span class="cap-tag">Scaling</span>
+                </div>
+            </div>
+            <div class="cap-card">
+                <div class="cap-number">03</div>
+                <h3>Software Development</h3>
+                <p>Full-stack engineering grounded in real architecture. We write code that serves the business — clean, tested, and built to evolve.</p>
+                <div class="cap-tags">
+                    <span class="cap-tag">Full-Stack</span>
+                    <span class="cap-tag">APIs</span>
+                    <span class="cap-tag">Systems Design</span>
+                    <span class="cap-tag">Environment Builds</span>
+                </div>
+            </div>
+            <div class="cap-card">
+                <div class="cap-number">04</div>
+                <h3>Product Strategy</h3>
+                <p>From discovery through product-market fit. We define what to build, validate why, and drive the growth that follows.</p>
+                <div class="cap-tags">
+                    <span class="cap-tag">Product Management</span>
+                    <span class="cap-tag">Growth</span>
+                    <span class="cap-tag">Research</span>
+                    <span class="cap-tag">Requirements</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Approach -->
+    <section class="approach" id="approach">
+        <div class="reveal">
+            <p class="section-label">Our Approach</p>
+            <h2 class="section-heading">Small team. <em>Outsized</em> results.</h2>
+        </div>
+        <div class="approach-content reveal">
+            <div class="approach-text">
+                <p>We're structured to move fast without the overhead. Every engagement is led by senior practitioners — not handed off to junior staff you've never met.</p>
+                <p>This means direct communication, faster decisions, and work that reflects genuine expertise from the first conversation to final delivery.</p>
+                <p>We take on work we can do exceptionally well. If your challenge sits at the intersection of technology and product, that's where we thrive.</p>
+            </div>
+            <div class="approach-metrics">
+                <div class="metric">
+                    <div class="metric-value">100%</div>
+                    <div class="metric-label">Senior practitioners<br>on every engagement</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">2x</div>
+                    <div class="metric-label">Disciplines under<br>one roof</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">0</div>
+                    <div class="metric-label">Layers between you<br>and the work</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">∞</div>
+                    <div class="metric-label">Commitment to<br>getting it right</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process -->
+    <section class="process" id="process">
+        <div class="reveal">
+            <p class="section-label">How We Work</p>
+            <h2 class="section-heading">A deliberate path from <em>ambiguity</em> to execution</h2>
+        </div>
+        <div class="process-grid reveal">
+            <div class="process-step">
+                <div class="process-num">i.</div>
+                <h3>Discover</h3>
+                <p>We listen. We map your current state — technology, product, and goals — and identify the highest-leverage moves.</p>
+            </div>
+            <div class="process-step">
+                <div class="process-num">ii.</div>
+                <h3>Architect</h3>
+                <p>We design solutions that account for where you are now and where you need to be. No over-engineering, no under-thinking.</p>
+            </div>
+            <div class="process-step">
+                <div class="process-num">iii.</div>
+                <h3>Build</h3>
+                <p>Hands on keyboards. We execute with precision — infrastructure, code, pipelines, and product decisions — in tight feedback loops.</p>
+            </div>
+            <div class="process-step">
+                <div class="process-num">iv.</div>
+                <h3>Evolve</h3>
+                <p>We ensure what we build endures. Knowledge transfer, documentation, and systems that your team can own and grow.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+        <div class="contact-blade"></div>
+        <div class="contact-inner reveal">
+            <p class="section-label">Get in Touch</p>
+            <h2 class="contact-heading">Ready to move<br><em>decisively?</em></h2>
+            <p>Tell us what you're working on. Whether it's a cloud migration, a product that needs direction, or an engineering challenge that demands senior attention — we'd like to hear about it.</p>
+            <a href="mailto:support@scimitarllc.com" class="contact-email">support@scimitarllc.com</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-left">&copy; 2026 Scimitar Consulting. All rights reserved.</div>
+        <div class="footer-right">Precision, delivered.</div>
+    </footer>
+
+    <script>
+        // Scroll reveal
+        const reveals = document.querySelectorAll('.reveal');
+        const capGrid = document.querySelector('.cap-grid');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        reveals.forEach(el => observer.observe(el));
+
+        // Nav scroll state
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            nav.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Mobile menu
+        const toggle = document.querySelector('.nav-mobile-toggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        toggle.addEventListener('click', () => {
+            toggle.classList.toggle('open');
+            navLinks.classList.toggle('open');
+        });
+
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                toggle.classList.remove('open');
+                navLinks.classList.remove('open');
+            });
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
